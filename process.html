@@ -1,0 +1,405 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Process | AgroPredict</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefef7;
+      overflow-x: hidden;
+      color: #233a28
+    }
+
+    .navbar-lux {
+      background: rgba(10, 25, 18, .86);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .1);
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(210, 240, 170, .2)
+    }
+
+    .navbar-brand-lux {
+      font-size: 36px;
+      font-weight: 800;
+      background: linear-gradient(120deg, #f9f3c1, #b6e388, #f9e79f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: -.5px
+    }
+
+    .nav-link-lux {
+      color: #f0f7ea !important;
+      font-weight: 500;
+      margin: 0 10px;
+      position: relative;
+      transition: .3s
+    }
+
+    .nav-link-lux:hover,
+    .nav-link-lux.active {
+      color: #e9ffc2 !important;
+      transform: translateY(-2px)
+    }
+
+    .nav-link-lux::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #e2ffb6, #f6e05e);
+      transition: width .35s ease
+    }
+
+    .nav-link-lux:hover::after,
+    .nav-link-lux.active::after {
+      width: 100%
+    }
+
+    .btn-start-journey {
+      background: linear-gradient(105deg, #2a5a3e, #1f4c32);
+      border: none;
+      padding: 10px 28px;
+      border-radius: 50px;
+      color: #fff;
+      font-weight: 600;
+      transition: .3s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none
+    }
+
+    .btn-start-journey:hover {
+      transform: scale(1.02);
+      background: linear-gradient(105deg, #357a50, #286b44);
+      box-shadow: 0 12px 28px rgba(50, 100, 30, .3);
+      color: #fff
+    }
+
+    .page-hero {
+      min-height: 54vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 70px;
+      background: radial-gradient(ellipse at 70% 20%, #fefbe8, #e9f5e0, #daeacd);
+      position: relative;
+      overflow: hidden
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(170, 230, 100, .24), transparent);
+      filter: blur(60px);
+      right: 8%;
+      top: 15%
+    }
+
+    .hero-title-lux {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.12;
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(130deg, #1e3f2c, #2d6742, #eab308);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .hero-text-lux {
+      color: #2c422b;
+      font-size: 1.16rem;
+      line-height: 1.75;
+      max-width: 760px
+    }
+
+    .section-title-lux {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 50px;
+      font-weight: 700;
+      text-align: center;
+      background: linear-gradient(125deg, #1f422e, #4f805e, #d6a132);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px
+    }
+
+    .section-divider {
+      width: 110px;
+      height: 4px;
+      background: linear-gradient(90deg, #9dcf6e, #e7bc48);
+      margin: 20px auto 0;
+      border-radius: 5px
+    }
+
+    .content-section {
+      padding: 92px 0
+    }
+
+    .bg-lux-light {
+      background: #fafaf0
+    }
+
+    .premium-card {
+      background: rgba(255, 255, 245, .88);
+      backdrop-filter: blur(4px);
+      border-radius: 34px;
+      padding: 34px 28px;
+      transition: .35s cubic-bezier(.2, .9, .4, 1.1);
+      box-shadow: 0 25px 45px -20px rgba(0, 0, 0, .08);
+      border: 1px solid rgba(190, 220, 140, .5);
+      height: 100%
+    }
+
+    .premium-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 35px 50px -18px rgba(60, 100, 20, .2);
+      background: rgba(255, 255, 250, .96);
+      border-color: #cbe6a3
+    }
+
+    .icon-gold {
+      width: 76px;
+      height: 76px;
+      background: linear-gradient(135deg, #3c784e, #235b36);
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: #fef2cf;
+      margin-bottom: 24px;
+      box-shadow: 0 15px 20px -8px rgba(0, 0, 0, .1)
+    }
+
+    .step-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #235b36;
+      color: #fef2cf;
+      font-weight: 800;
+      margin-bottom: 16px
+    }
+
+    .stars-lux i {
+      color: #f5b042;
+      font-size: 21px;
+      margin-right: 4px
+    }
+
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 68px;
+      line-height: .5;
+      color: #b38a2e
+    }
+
+    .footer-dark-lux {
+      background: #0d1c14;
+      padding-top: 70px
+    }
+
+    .footer-links a {
+      color: #cfe6c0 !important;
+      text-decoration: none;
+      transition: .3s;
+      display: inline-block;
+      margin-bottom: 10px
+    }
+
+    .footer-links a:hover {
+      color: #f9e7a3 !important;
+      transform: translateX(5px)
+    }
+
+    .footer-dark-lux p,
+    .footer-dark-lux .text-secondary {
+      color: #c5ddb0 !important
+    }
+
+    .footer-dark-lux h5,
+    .footer-dark-lux h3 {
+      color: #ebffcf !important
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(210, 240, 160, .2);
+      color: #b8d49c
+    }
+
+    .footer-logo {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(120deg, #f9f3c1, #b6e388, #f9e79f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: 'Cormorant Garamond', serif;
+      display: inline-block;
+      margin-bottom: 15px
+    }
+
+    .support-pill {
+      border: 1px solid #c8e0aa;
+      background: #fffef4;
+      border-radius: 999px;
+      padding: 14px 20px;
+      color: #235b36;
+      font-weight: 700
+    }
+
+    .terms-panel {
+      background: linear-gradient(112deg, #0b2f1d, #102d1b);
+      color: #efffdb;
+      border-radius: 34px;
+      padding: 38px;
+      border: 1px solid rgba(223, 199, 119, .35)
+    }
+
+    @media(max-width:768px) {
+      .hero-title-lux {
+        font-size: 42px
+      }
+
+      .section-title-lux {
+        font-size: 36px
+      }
+
+      .premium-card {
+        padding: 26px 20px
+      }
+
+      .page-hero {
+        padding-top: 120px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top navbar-lux">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-lux" href="_html_index.html"><i class="fas fa-leaf me-2"
+          style="color:#d6e89e;"></i> AgroPredict</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#luxNav"
+        style="background:#bee0a2;"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="luxNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link nav-link-lux" href="_html_index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-lux " href="features.html">Features</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-lux active" href="process.html">Process</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-lux " href="testimonials.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-lux " href="support.html">Support</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-lux " href="terms.html">Terms</a></li>
+        </ul>
+        <a class="btn-start-journey" href="_html_index.html#home"><i class="fas fa-rocket"></i> Start Journey</a>
+      </div>
+    </div>
+  </nav>
+  <header class="page-hero">
+    <div class="container position-relative">
+      <h1 class="hero-title-lux mb-4">Luxury Ag-Tech Workflow</h1>
+      <p class="hero-text-lux">A simple four-step journey from raw field inputs to confident, practical recommendations.
+      </p>
+    </div>
+  </header>
+  <section class="content-section bg-lux-light">
+    <div class="container">
+      <h2 class="section-title-lux">How It Works</h2>
+      <div class="section-divider"></div>
+      <div class="row g-5 mt-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="premium-card text-center"><span class="step-badge">1</span>
+            <div class="icon-gold mx-auto"><i class="fas fa-tachometer-alt"></i></div>
+            <h4 class="fw-bold">Field Data</h4>
+            <p>Add soil nutrients, humidity, temperature, and rainfall information.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="premium-card text-center"><span class="step-badge">2</span>
+            <div class="icon-gold mx-auto"><i class="fas fa-chart-line"></i></div>
+            <h4 class="fw-bold">AI Analysis</h4>
+            <p>The system analyzes the data using machine learning algorithms.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="premium-card text-center"><span class="step-badge">3</span>
+            <div class="icon-gold mx-auto"><i class="fas fa-magic"></i></div>
+            <h4 class="fw-bold">Crop Prediction</h4>
+            <p>AgroPredict identifies the most suitable crop for farming.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="premium-card text-center"><span class="step-badge">4</span>
+            <div class="icon-gold mx-auto"><i class="fas fa-leaf"></i></div>
+            <h4 class="fw-bold">Better Farming</h4>
+            <p>Improve productivity, sustainability, and farming profits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer-dark-lux">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-logo"><i class="fas fa-leaf me-2" style="color:#d6e89e;"></i> AgroPredict</div>
+          <p>Where AI meets fertile soil. Reinventing food systems through elegant intelligence.</p>
+        </div>
+        <div class="col-lg-2">
+          <h5 class="fw-bold text-light">Navigate</h5>
+          <div class="footer-links d-flex flex-column gap-1 mt-3"><a href="_html_index.html">Home</a><a
+              href="features.html">Features</a><a href="process.html">Process</a><a href="testimonials.html"></a><a
+              href="support.html">Support</a><a href="terms.html">Terms</a></div>
+        </div>
+        <div class="col-lg-3">
+          <h5 class="fw-bold text-light">Connect</h5>
+          <div class="mt-3">
+            <p class="mb-2"><i class="fas fa-envelope me-2" style="color:#b8d49c;"></i> hello@agropredict.com</p>
+            <p class="mb-2"><i class="fas fa-phone-alt me-2" style="color:#b8d49c;"></i> +91 98765 11223</p>
+            <p><i class="fab fa-whatsapp me-2" style="color:#b8d49c;"></i> +91 98765 11223</p>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <h5 class="fw-bold text-light">The Vision</h5>
+          <p>Delivering a regenerative agricultural ecosystem powered by data, compassion, and next-gen AI.</p>
+          <div class="mt-3"><i class="fab fa-twitter me-3" style="color:#b8d49c; font-size:20px;"></i><i
+              class="fab fa-linkedin me-3" style="color:#b8d49c; font-size:20px;"></i><i class="fab fa-instagram"
+              style="color:#b8d49c; font-size:20px;"></i></div>
+        </div>
+      </div>
+      <div class="footer-bottom text-center pt-5 mt-4 border-top"><small>© 2026 AgroPredict - Luxury AI for Future
+          Farms. All intellectual rights reserved.</small></div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
